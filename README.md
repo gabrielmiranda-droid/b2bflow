@@ -1,27 +1,37 @@
-# b2bflow-python-stage
+# Desafio b2bflow - Estagio Python
 
-Projeto em Python para o desafio tecnico de Estagio em Desenvolvimento Python da b2bflow.
+Projeto feito para o desafio tecnico de Estagio em Desenvolvimento Python da b2bflow.
 
-O programa busca ate 3 contatos cadastrados no Supabase e envia, via Z-API, a mensagem:
+A ideia e simples: buscar contatos no Supabase e enviar uma mensagem pelo WhatsApp usando a Z-API.
+
+Mensagem enviada:
 
 ```text
 Olá, <nome_contato> tudo bem com você?
 ```
 
+## Tecnologias
+
+- Python
+- Supabase
+- Z-API
+- python-dotenv
+- requests
+
 ## Estrutura
 
 ```text
 b2bflow-python-stage/
-├── main.py
-├── requirements.txt
-├── .env.example
-├── .gitignore
-└── README.md
+|-- main.py
+|-- requirements.txt
+|-- .env.example
+|-- .gitignore
+`-- README.md
 ```
 
 ## Tabela no Supabase
 
-Crie a tabela `contatos` com os campos abaixo:
+Tabela usada: `contatos`
 
 ```sql
 create table contatos (
@@ -31,7 +41,17 @@ create table contatos (
 );
 ```
 
-O telefone deve estar no formato DDI + DDD + numero, sem mascara.
+Exemplo de insert:
+
+```sql
+insert into contatos (nome_contato, telefone)
+values
+  ('Luisa', '5519999487507'),
+  ('Pai', '5519987596424'),
+  ('abicair', '5519976055588');
+```
+
+O telefone precisa estar no formato DDI + DDD + numero, sem espacos, hifen ou parenteses.
 
 Exemplo:
 
@@ -41,13 +61,7 @@ Exemplo:
 
 ## Variaveis de ambiente
 
-Crie um arquivo `.env` a partir do `.env.example`:
-
-```bash
-cp .env.example .env
-```
-
-Preencha as variaveis:
+Crie um arquivo `.env` usando o `.env.example` como base:
 
 ```env
 SUPABASE_URL=
@@ -57,29 +71,21 @@ ZAPI_TOKEN=
 ZAPI_CLIENT_TOKEN=
 ```
 
-As credenciais ficam somente no `.env`, que esta listado no `.gitignore`.
+O arquivo `.env` nao deve ser enviado para o GitHub.
 
-## Instalacao
-
-Crie e ative um ambiente virtual:
+## Como instalar
 
 ```bash
 python -m venv .venv
 ```
 
-Windows:
+No Windows:
 
 ```bash
 .venv\Scripts\activate
 ```
 
-Linux/macOS:
-
-```bash
-source .venv/bin/activate
-```
-
-Instale as dependencias:
+Depois:
 
 ```bash
 pip install -r requirements.txt
@@ -91,20 +97,8 @@ pip install -r requirements.txt
 python main.py
 ```
 
-## Fluxo do programa
+## Como funciona
 
-1. Carrega as variaveis de ambiente.
-2. Valida se todas as variaveis obrigatorias existem.
-3. Conecta no Supabase.
-4. Busca ate 3 contatos da tabela `contatos`.
-5. Ignora contatos com nome ou telefone incompletos.
-6. Monta a mensagem personalizada com `nome_contato`.
-7. Envia a mensagem pela Z-API.
-8. Exibe logs claros de sucesso ou erro.
+O programa carrega as variaveis do `.env`, conecta no Supabase, busca ate 3 contatos da tabela `contatos` e envia a mensagem personalizada pela Z-API.
 
-## Observacoes
-
-- O envio usa `requests.post` com timeout.
-- A resposta HTTP chama `response.raise_for_status()`.
-- O codigo usa `logging` em vez de `print`.
-- Nenhum token ou chave fica exposto no codigo.
+Também tem validacao para ignorar contatos sem nome ou telefone, logs no terminal e tratamento de erro nas requisicoes.
